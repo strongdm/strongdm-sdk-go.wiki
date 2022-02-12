@@ -14,7 +14,7 @@ This guide only applies to version 0.9.41 and up of the Go SDK. Prior to 0.9.41,
 Previously, you would grant a role access to specific resources by ID via role
 grants:
 
-```
+```golang
 role := &sdm.Role{
     Name: "Engineering",
 }
@@ -55,7 +55,7 @@ roleGrant = roleGrantResp.RoleGrant
 When using Access Rules the best practice is to grant Resources access based on
 Type and Tags.
 
-```
+```golang
 role := &sdm.Role{
     Name: "Engineering",
     AccessRules: sdm.AccessRules{
@@ -94,7 +94,7 @@ role = roleResp.Role
 If it is _necessary_ to grant access to specific Resources in the same way as
 RoleGrants did, you can use Resource IDs directly in Access Rules.
 
-```hcl
+```golang
 resourceResp, err := client.Resources().Get(ctx, resourceID)
 if err != nil {
     return err
@@ -123,7 +123,7 @@ role = updateResp.Role
 
 If you like, you can also write your access rules in raw JSON:
 
-```
+```golang
 accessRulesJSON := `[
     { "type": "postgres", "tags": {"env": "prod"} },
     { "ids": ["rs-1234"] }
