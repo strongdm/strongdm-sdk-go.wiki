@@ -73,7 +73,7 @@ role := &sdm.Role{
             Type: "postgres",
         },
 
-        // grant access to all redis datasources in us-east
+        // grant access to all redis resources in us-east
         sdm.AccessRule{
             Type: "redis",
             Tags: sdm.Tags{
