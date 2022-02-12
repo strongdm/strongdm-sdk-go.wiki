@@ -27,6 +27,7 @@ role = roleResp.Role
 resource := &sdm.Redis{
     Name: "Session Cache Server",
     Hostname: "example.com",
+    Port: 6379,
     PortOverride: 4020,
     Tags: sdm.Tags{
         "region": "us-west",
